@@ -45,14 +45,15 @@ Android 13 及以上的 LSPosed 熄屏省电模块，**不绑定任何 ROM**。C
 
 ## 下载
 
-[最新 Release：v9.4.6（410）](https://github.com/AJNB66/IdlePower/releases/tag/v9.4-410)
+[最新 Release：v9.4.7（411）](https://github.com/AJNB66/IdlePower/releases/tag/v9.4-411)
 
 ## 版本
 
-当前 v9.4.6（versionCode 410），主要更新：
+当前 v9.4.6（versionCode 411），主要更新：
 
 - **预设改合并写入**：只替换预设里有的键，飞行自动化、定时模式、名单、充满清空曲线等设置原样保留。以前整段覆盖会把它们冲掉，出现「飞行开了不会自己恢复」「曲线开关自己变回已关闭」
 - **飞行恢复兜底**：关闭定时 / 自动飞行时立刻退出飞行、恢复网络
+- **闹钟保护**：时钟/闹钟类应用（deskclock、alarmclock、clockpackage 等）的闹钟与唤醒锁一律放行，规则、限流与 `!` 强制规则都动不了它
 - **强制规则**：规则前加 `!` 即无视内置保护与限流豁免（systemui、电话、微信/QQ/TIM 都能拦），名单页长按应用即可添加
 - **飞行心跳**：窗口期间自动飞行不再插手，20 秒窗口完整保留，少一次搜网重注册
 - **电池读数兜底**：Pixel / Android 17 这类禁读 sysfs 的机器，电量、电流、电压、温度、状态、插电、额定容量全部走 BatteryManager，曲线不再是一条平线
