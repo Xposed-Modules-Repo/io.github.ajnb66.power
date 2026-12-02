@@ -45,11 +45,11 @@ Android 13 及以上的 LSPosed 熄屏省电模块，**不绑定任何 ROM**。C
 
 ## 下载
 
-[最新 Release：v9.5.0（414）](https://github.com/AJNB66/IdlePower/releases/tag/v9.5-414)
+[最新 Release：v9.5.1（415）](https://github.com/AJNB66/IdlePower/releases/tag/v9.5-415)
 
 ## 版本
 
-当前 v9.4.6（versionCode 414），主要更新：
+当前 v9.4.6（versionCode 415），主要更新：
 
 - **预设改合并写入**：只替换预设里有的键，飞行自动化、定时模式、名单、充满清空曲线等设置原样保留。以前整段覆盖会把它们冲掉，出现「飞行开了不会自己恢复」「曲线开关自己变回已关闭」
 - **飞行恢复兜底**：关闭定时 / 自动飞行时立刻退出飞行、恢复网络
