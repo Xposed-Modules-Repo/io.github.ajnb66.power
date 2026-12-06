@@ -85,6 +85,8 @@ Android 13 及以上的 LSPosed 熄屏省电模块，**不绑定任何 ROM**。C
 
 26. **9.5.6：把两夜掉电的账算清楚，并把飞行期间的漏口堵上**（455–458）：SESS 的「掉电 0%」是统计 bug——掉电取的是全局 `sCapAtOff`，这个值在会话中途会被覆盖成当前电量，一减就是 0，现在直接从 `idlepower.hist` 的首末电量算；采样点不足时长 1/5（深睡大部分时间不采样）时，平均功率后面注明「仅醒着的点」，不再让 `-440mW` 冒充整夜均值。夜里真正还在跑的是 Wi-Fi 收包（`qcom_rx_wakelock` 6732 次）与飞行中空转的蜂窝/IMS 锁（phone 25 次、ims 11 次），所以飞行时顺带关 Wi-Fi、退飞行按原值恢复（`AP_WIFI=1`），飞行期间硬拦 `com.android.phone` / `telecom` / `org.codeaurora.ims` / `qti.iwlan` 与 `com.oplus.olc` 崩溃上报的唤醒锁（日志标 `APBLK`）。另加「夜间极省」开关（默认关）：飞行时再关蓝牙、关「随时可扫描」（`wifi_scan_always_enabled` / `ble_scan_always_enabled`），退飞行还原。报告新增「网络」段（`wifi_on` / `mobile_data` / `cmd wifi status`），下一份报告能直接看出飞行时 Wi-Fi 到底断没断。这台 ROM 的 AOD 与黑屏手势锁在内核侧，模块拦不到，要省得在系统设置里关
 
+27. **修夜间极省开关点了不变色**（459）：配置写完之后，UI 回调只认 `AIRPLANE` / `AUTO_AIRPLANE` / `AP_START` / `AP_END` / `AP_DELAY` / `FORCE_AP` / `AP_BREATHE` / `MODE_SCHED` 这几类键，`NIGHT_ULTRA` 落到兜底分支只弹一句「已写入」，没有回写开关状态，所以高亮和字色都不动。已补上分支，点完立刻滑动高亮
+
 > 422 那版是坏包（模块主类丢失，装上不生效），已被 423 起重做的包取代，不要再用。
 
 ## 反馈
